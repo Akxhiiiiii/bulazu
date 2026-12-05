@@ -32,16 +32,16 @@ img{display:block;max-width:100%}
 .scene--together .scene__rail{background:#181818}
 .word-page{min-height:100svh;background:var(--word);color:#f4f4f2}
 .word-main{position:relative;isolation:isolate;min-height:calc(100svh - 3.5rem);display:flex;flex-direction:column;overflow:hidden;padding:clamp(4.5rem,14vh,10rem) clamp(1.25rem,5.5vw,6rem) clamp(2rem,5vh,4rem)}
-.word-cube{position:absolute;inset:0;z-index:0;overflow:hidden;touch-action:pan-y}
-.word-cube:focus-visible{outline:none}
-.word-cube:focus-visible::after{content:"";position:absolute;left:50%;top:50%;width:clamp(8rem,12vw,11rem);aspect-ratio:1;transform:translate(-50%,-50%);border:2px solid #c5e6fa;border-radius:50%;box-shadow:0 0 1.5rem #9ad9ff55;pointer-events:none}
-.word-cube__mount,.sleepy-cube-root{position:absolute;inset:0;width:100%;height:100%;overflow:hidden;touch-action:pan-y}
-.sleepy-cube-root canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-.word-cube__fallback{position:absolute;left:50%;top:50%;width:clamp(8rem,12vw,11rem);aspect-ratio:1;transform:translate(-50%,-50%);border:1px solid #525d69;border-radius:50%;background:radial-gradient(circle at 35% 25%,#424b56,#11151d 58%,#06080c);box-shadow:inset 1rem 1rem 2rem #9cb2c21a,inset -1rem -1rem 2rem #020306,0 1.5rem 3rem #000b;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.85rem;transition:opacity .2s}
-.word-cube__eyes{display:flex;gap:1rem}.word-cube__eyes i{display:block;width:1rem;height:.2rem;border-radius:1rem;background:#d7efff;box-shadow:0 0 .6rem #a3dcff}
-.word-cube__mouth{width:1.2rem;height:.18rem;border-radius:1rem;background:#d7efff;box-shadow:0 0 .6rem #a3dcff}
-.word-cube.is-ready .word-cube__fallback{opacity:0;pointer-events:none}
-.definition,.word-return{position:relative;z-index:1}
+.word-world{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+.word-world img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
+.word-world::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0b101de8 0%,#0b101dbd 30%,#0b101d55 57%,#0b101d17 100%),linear-gradient(0deg,#10142170,transparent 34%)}
+.lit-stage{position:absolute;inset:0;z-index:1;overflow:hidden;touch-action:pan-y}
+.lit-stage::before{content:"";position:absolute;left:50%;top:76%;width:clamp(7rem,15vw,12rem);height:1.15rem;transform:translateX(-50%);border-radius:50%;background:#0009;filter:blur(.65rem);pointer-events:none}
+.lit-stage__trail{position:absolute;inset:0;display:block;width:100%;height:100%;pointer-events:none}
+.lit-stage__character{position:absolute;left:50%;top:60%;display:block;width:clamp(12rem,25vw,20rem);height:auto;transform:translate(-50%,-50%);transform-origin:center center;filter:drop-shadow(0 1.3rem 1rem #0009);pointer-events:none;will-change:transform}
+.lit-stage:focus-visible{outline:none}
+.lit-stage:focus-visible::after{content:"";position:absolute;left:50%;top:60%;width:clamp(11rem,21vw,18rem);aspect-ratio:1;transform:translate(-50%,-50%);border:2px solid #b8e8ff;border-radius:50%;box-shadow:0 0 1.5rem #9ad9ff88;pointer-events:none}
+.definition,.word-return{position:relative;z-index:2}
 .definition{max-width:62rem}
 .definition h1{margin:0;font-size:clamp(1.1rem,2.1vw,1.9rem);font-weight:400;letter-spacing:-.025em;line-height:1.35}
 .definition h1 strong{font-weight:700}
@@ -67,8 +67,12 @@ html.dialog-open{overflow:hidden}
   .scene__inspect,.scene__word-link{min-height:2.75rem;padding:.45rem .35rem;font-size:.9rem;gap:.45rem}
   .scene--together .scene__actions{width:100%;justify-content:space-between}
   .word-main{min-height:calc(100svh - 3.25rem);padding-top:clamp(4.5rem,13vh,8rem)}
-  .word-cube{top:35%}
-  .word-cube__fallback,.word-cube:focus-visible::after{width:5.5rem}
+  .word-world img{object-fit:contain;object-position:center 63%}
+  .word-world::after{background:linear-gradient(180deg,#0b101df5 0%,#0b101de6 38%,#0b101d35 64%,#0b101db8 100%)}
+  .lit-stage{top:35%}
+  .lit-stage::before{top:65%;width:8rem}
+  .lit-stage__character{top:50%;width:min(58vw,14rem)}
+  .lit-stage:focus-visible::after{top:50%;width:min(55vw,13rem)}
   .definition p{font-size:clamp(1.45rem,6vw,1.8rem);max-width:29ch}
   .definition h1{font-size:clamp(1.05rem,4.2vw,1.3rem)}
 }
@@ -81,5 +85,5 @@ html.dialog-open{overflow:hidden}
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   .scene__image{opacity:1!important}
-  .word-cube__fallback{transition:none}
+  .lit-stage__character{will-change:auto}
 }
