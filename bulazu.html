@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#181818">
   <meta name="referrer" content="no-referrer">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="description" content="Bulazu — a wonderfully peculiar being that is unapologetically itself.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="bulazu">
@@ -15,6 +15,7 @@
   <title>bulazu — noun, proposed fictional word</title>
   <link rel="preload" as="font" href="fonts/Jost-variable.ttf" type="font/ttf" crossorigin>
   <link rel="stylesheet" href="site.css">
+  <script defer src="word-cube.js"></script>
 </head>
 <body class="word-page">
   <a class="skip-link" href="#definition">Skip to the definition</a>
@@ -23,6 +24,10 @@
     <nav aria-label="Site"><span aria-current="page">The word</span></nav>
   </header>
   <main class="word-main" id="definition">
+    <div class="word-cube" id="word-cube" role="img" aria-label="Interactive glass cube: move a pointer across it, touch and drag, or focus it and use arrow keys to reveal glyphs" tabindex="0">
+      <div class="word-cube__fallback" aria-hidden="true"><span class="word-cube__eyes"><i></i><i></i></span><span class="word-cube__mouth"></span></div>
+      <div class="word-cube__mount" aria-hidden="true"></div>
+    </div>
     <article class="definition" aria-label="Definition of Bulazu">
       <h1><strong>bulazu</strong> <span aria-hidden="true">—</span> <em>noun, proposed fictional word.</em></h1>
       <p>A wonderfully peculiar being that is unapologetically itself.</p>
