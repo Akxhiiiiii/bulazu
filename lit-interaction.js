@@ -1,16 +1,14 @@
 (() => {
   const stage = document.getElementById('lit-stage');
-  const character = stage?.querySelector('.lit-stage__character');
   const canvas = stage?.querySelector('.lit-stage__trail');
   const context = canvas?.getContext('2d', { alpha: true });
-  if (!stage || !character || !canvas || !context) return;
+  if (!stage || !canvas || !context) return;
 
   // Lit's five defining pixel colors from the approved individual sheet.
   const colors = ['#FF791F', '#F968E5', '#1389FE', '#FFE552', '#00AB7B'];
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const compactScreen = window.matchMedia('(max-width: 700px)');
   const particles = [];
-  const pose = { x: 0, y: 0, angle: 0, targetX: 0, targetY: 0, targetAngle: 0 };
   let width = 1;
   let height = 1;
   let lastPoint = null;
@@ -87,12 +85,6 @@
     if (document.hidden || reducedMotion.matches) return;
     const elapsed = lastFrameTime ? Math.min(0.05, (now - lastFrameTime) / 1000) : 1 / 60;
     lastFrameTime = now;
-    const ease = 1 - Math.exp(-elapsed * 12);
-    pose.x += (pose.targetX - pose.x) * ease;
-    pose.y += (pose.targetY - pose.y) * ease;
-    pose.angle += (pose.targetAngle - pose.angle) * ease;
-    character.style.transform = `translate(-50%,-50%) translate3d(${pose.x.toFixed(2)}px,${pose.y.toFixed(2)}px,0) rotate(${pose.angle.toFixed(2)}deg)`;
-
     context.clearRect(0, 0, width, height);
     for (let i = particles.length - 1; i >= 0; i--) {
       const cube = particles[i];
@@ -106,8 +98,7 @@
       cube.angle += cube.spin * elapsed;
       drawCube(cube);
     }
-    const moving = Math.abs(pose.x - pose.targetX) + Math.abs(pose.y - pose.targetY) + Math.abs(pose.angle - pose.targetAngle) > 0.12;
-    if (particles.length || moving) frame = requestAnimationFrame(tick);
+    if (particles.length) frame = requestAnimationFrame(tick);
     else lastFrameTime = 0;
   }
 
@@ -117,14 +108,6 @@
 
   function point(x, y) {
     if (reducedMotion.matches) return;
-    const dx = x - width / 2;
-    const dy = y - centerY();
-    const distance = Math.hypot(dx, dy);
-    const near = Math.max(0, 1 - distance / Math.max(160, Math.min(width, height) * 0.45));
-    pose.targetX = clamp(dx * (0.07 + near * 0.12), -24, 24);
-    pose.targetY = clamp(dy * (0.05 + near * 0.08), -16, 16);
-    pose.targetAngle = clamp(dx * (0.05 + near * 0.08), -11, 11);
-
     if (lastPoint) {
       const step = 18;
       const length = Math.hypot(x - lastPoint.x, y - lastPoint.y);
@@ -142,7 +125,6 @@
     const bounds = stage.getBoundingClientRect();
     if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) {
       lastPoint = null;
-      pose.targetX = pose.targetY = pose.targetAngle = 0;
       wake();
       return;
     }
@@ -165,8 +147,6 @@
   reducedMotion.addEventListener('change', () => {
     particles.length = 0;
     context.clearRect(0, 0, width, height);
-    pose.x = pose.y = pose.angle = pose.targetX = pose.targetY = pose.targetAngle = 0;
-    character.style.removeProperty('transform');
     stage.tabIndex = reducedMotion.matches ? -1 : 0;
   });
   new ResizeObserver(resize).observe(stage);

@@ -15,8 +15,8 @@
   <title>bulazu — noun, proposed fictional word</title>
   <link rel="preload" as="font" href="fonts/Jost-variable.ttf" type="font/ttf" crossorigin>
   <link rel="preload" as="image" href="assets/images/09-bulazu-world-overlook.webp">
-  <link rel="preload" as="image" href="assets/images/lit-sheet-derived-cutout.webp">
   <link rel="stylesheet" href="site.css">
+  <script defer src="lit-sphere.js"></script>
   <script defer src="lit-interaction.js"></script>
 </head>
 <body class="word-page">
@@ -29,9 +29,12 @@
     <div class="word-world" aria-hidden="true">
       <img src="assets/images/09-bulazu-world-overlook.webp" width="1672" height="941" alt="" loading="eager" decoding="async">
     </div>
-    <div class="lit-stage" id="lit-stage" role="img" aria-label="Lit, a rounded black pixel character with white eyes and colorful blocks, follows the pointer and leaves a trail of colored cubes" tabindex="0">
+    <div class="lit-stage" id="lit-stage" role="img" aria-label="Lit, a round dark glass character with blinking eyes, follows nearby movement and leaves colorful cubes" tabindex="0">
+      <div class="lit-stage__orb-back" aria-hidden="true"></div>
+      <div class="lit-stage__fallback" aria-hidden="true"><span class="lit-stage__fallback-eyes"><i></i><i></i></span><span class="lit-stage__fallback-mouth"></span></div>
+      <div class="lit-stage__mount" aria-hidden="true"></div>
+      <div class="lit-stage__pixels" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
       <canvas class="lit-stage__trail" aria-hidden="true"></canvas>
-      <img class="lit-stage__character" src="assets/images/lit-sheet-derived-cutout.webp" width="1536" height="1024" alt="" loading="eager" decoding="async">
     </div>
     <article class="definition" aria-label="Definition of Bulazu">
       <h1><strong>bulazu</strong> <span aria-hidden="true">—</span> <em>noun, proposed fictional word.</em></h1>
